@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FPS prototype 1v1</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Using CDN so it never black screens if server host path is weird -->
+    <script src="https://cdn.socket.io/4.7.4/socket.io.min.js"></script>
+</head>
+<body>
+    <div id="main-menu">
+        <div class="menu-top-right">
+            <input type="text" id="username-input" placeholder="Enter Username..." maxlength="15" value="Player">
+        </div>
+        <div class="menu-center">
+            <h1>FPS Prototype</h1>
+            <p style="color:#aaa; margin-bottom: 25px;">Select a Game Mode</p>
+            <div class="vertical-buttons">
+                <button id="btn-play-local">Play Locally</button>
+                <button id="btn-create-game">Create Game</button>
+                <div class="join-group">
+                    <input type="text" id="room-code-input" placeholder="Room Code" maxlength="4">
+                    <button id="btn-join-game">Join Game</button>
+                </div>
+                <button id="btn-settings" style="background:#556; margin-top:20px;">Settings / Keybinds</button>
+            </div>
+            <div id="room-status-text"></div>
+        </div>
+    </div>
+
+    <div id="settings-modal" style="display:none;">
+        <div class="modal-content">
+            <h2>Key Bindings</h2>
+            <p>Click a button then press a key to rebind.</p>
+            <div class="keybind-grid">
+                <span>Forward:</span> <button class="keybind-btn" data-action="forward">KeyW</button>
+                <span>Backward:</span> <button class="keybind-btn" data-action="backward">KeyS</button>
+                <span>Left:</span> <button class="keybind-btn" data-action="left">KeyA</button>
+                <span>Right:</span> <button class="keybind-btn" data-action="right">KeyD</button>
+                <span>Jump:</span> <button class="keybind-btn" data-action="jump">Space</button>
+                <span>Sprint:</span> <button class="keybind-btn" data-action="sprint">ShiftLeft</button>
+                <span>Reload:</span> <button class="keybind-btn" data-action="reload">KeyR</button>
+                <span>Scoreboard:</span> <button class="keybind-btn" data-action="scoreboard">Tab</button>
+            </div>
+            <button id="btn-close-settings" style="margin-top:20px; width:100%;">Save & Close</button>
+        </div>
+    </div>
+
+    <div id="scoreboard" style="display: none;">
+        <h2>Players Connected</h2>
+        <ul id="scoreboard-list"></ul>
+    </div>
+
+    <div id="crosshair"></div>
+    
+    <div id="ui-overlay" style="display:none;">
+        <div id="room-header" style="position: absolute; top: 10px; left: 50%; transform: translateX(-50%); font-weight: bold; font-size: 24px; color: yellow; text-shadow: 1px 1px 2px black;"></div>
+        <div id="healthDisplay">HP: 100</div>
+        <div id="ammoDisplay">Ammo: 30 | 60</div>
+    </div>
+
+    <div id="in-game-menu" style="display:none;">
+        <h1>FPS Match</h1>
+        <p id="room-display-menu" style="color: yellow; font-size: 20px;"></p>
+        <p>Press "Resume" to play</p>
+        <button id="btn-resume">Resume</button>
+    </div>
+
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+    <script type="module" src="main.js"></script>
+</body>
+</html>
